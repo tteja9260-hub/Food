@@ -1,3 +1,6 @@
+// ====================================
+// MAIN APP INITIALIZATION
+// ====================================
 const STORAGE_KEY = 'foodstudio-users';
 
 const menuItems = [
@@ -20,35 +23,35 @@ const restaurants = [
   { id: 6, name: 'Taco Fiesta', rating: 4.4, reviews: 198, location: '1.5 km away', cuisine: 'Mexican', image: '🌮', distance: 1.5, lat: 0, lon: 0 },
 ];
 
-const authScreen = document.getElementById('auth-screen');
-const otpScreen = document.getElementById('otp-screen');
-const dashboardScreen = document.getElementById('dashboard-screen');
-const loginView = document.getElementById('loginView');
-const signupView = document.getElementById('signupView');
-const showLoginBtn = document.getElementById('showLoginBtn');
-const showSignupBtn = document.getElementById('showSignupBtn');
-const loginForm = document.getElementById('loginForm');
-const signupForm = document.getElementById('signupForm');
-const otpForm = document.getElementById('otpForm');
-const resendOtpBtn = document.getElementById('resendOtpBtn');
-const otpIntro = document.getElementById('otpIntro');
-const otpDisplay = document.getElementById('otpDisplay');
-const logoutBtn = document.getElementById('logoutBtn');
-const userName = document.getElementById('userName');
-const topbar = document.querySelector('.topbar');
-const menuGrid = document.getElementById('menuGrid');
-const cartItems = document.getElementById('cartItems');
-const cartTotal = document.getElementById('cartTotal');
-const cartStatus = document.getElementById('cartStatus');
-const checkoutBtn = document.getElementById('checkoutBtn');
-const toast = document.getElementById('toast');
-const filterButtons = document.querySelectorAll('.filter-button');
-const searchInput = document.getElementById('searchInput');
-const tabFilters = document.querySelectorAll('.tab-filter');
-const refreshLocationBtn = document.getElementById('refreshLocationBtn');
-const currentLocation = document.getElementById('currentLocation');
-const restaurantList = document.getElementById('restaurantList');
-const nearbyRestaurants = document.getElementById('nearbyRestaurants');
+const authScreen = document.getElementById('auth-screen') || null;
+const otpScreen = document.getElementById('otp-screen') || null;
+const dashboardScreen = document.getElementById('dashboard-screen') || null;
+const loginView = document.getElementById('loginView') || null;
+const signupView = document.getElementById('signupView') || null;
+const showLoginBtn = document.getElementById('showLoginBtn') || null;
+const showSignupBtn = document.getElementById('showSignupBtn') || null;
+const loginForm = document.getElementById('loginForm') || null;
+const signupForm = document.getElementById('signupForm') || null;
+const otpForm = document.getElementById('otpForm') || null;
+const resendOtpBtn = document.getElementById('resendOtpBtn') || null;
+const otpIntro = document.getElementById('otpIntro') || null;
+const otpDisplay = document.getElementById('otpDisplay') || null;
+const logoutBtn = document.getElementById('logoutBtn') || null;
+const userName = document.getElementById('userName') || null;
+const topbar = document.querySelector('.topbar') || null;
+const menuGrid = document.getElementById('menuGrid') || null;
+const cartItems = document.getElementById('cartItems') || null;
+const cartTotal = document.getElementById('cartTotal') || null;
+const cartStatus = document.getElementById('cartStatus') || null;
+const checkoutBtn = document.getElementById('checkoutBtn') || null;
+const toast = document.getElementById('toast') || null;
+const filterButtons = document.querySelectorAll('.filter-button') || [];
+const searchInput = document.getElementById('searchInput') || null;
+const tabFilters = document.querySelectorAll('.tab-filter') || [];
+const refreshLocationBtn = document.getElementById('refreshLocationBtn') || null;
+const currentLocation = document.getElementById('currentLocation') || null;
+const restaurantList = document.getElementById('restaurantList') || null;
+const nearbyRestaurants = document.getElementById('nearbyRestaurants') || null;
 
 let cart = {};
 let currentCategory = 'all';
@@ -82,7 +85,9 @@ function showScreen(screenId) {
   authScreen.classList.toggle('active', screenId === 'auth-screen');
   otpScreen.classList.toggle('active', screenId === 'otp-screen');
   dashboardScreen.classList.toggle('active', screenId === 'dashboard-screen');
-  logoutBtn.hidden = screenId !== 'dashboard-screen';
+  if (logoutBtn) {
+    logoutBtn.hidden = screenId !== 'dashboard-screen';
+  }
   if (topbar) {
     topbar.classList.toggle('no-image', screenId !== 'dashboard-screen');
   }
@@ -401,7 +406,12 @@ function handleSectionChange(event) {
 
 function loginUser(user) {
   currentUser = user;
-  userName.textContent = `Hello, ${user.name}`;
+  if (userName) {
+    userName.textContent = `Hello, ${user.name}`;
+  }
+  localStorage.setItem('loggedIn', 'true');
+  localStorage.setItem('userPhone', user.phone);
+  localStorage.setItem('userName', user.name);
   showScreen('dashboard-screen');
   renderMenu();
   renderCart();
@@ -517,10 +527,17 @@ searchInput.addEventListener('input', event => {
 
 tabFilters.forEach(btn => btn.addEventListener('click', handleSectionChange));
 
-logoutBtn.addEventListener('click', () => {
+logoutBtn?.addEventListener('click', event => {
+  event.preventDefault();
   cart = {};
   currentUser = null;
-  userName.textContent = '';
+  localStorage.removeItem('loggedIn');
+  localStorage.removeItem('userPhone');
+  localStorage.removeItem('userName');
+  localStorage.removeItem('userOTP');
+  if (userName) {
+    userName.textContent = '';
+  }
   showScreen('auth-screen');
   resetAuthForms();
   setAuthTab('login');
@@ -539,4 +556,22 @@ checkoutBtn.addEventListener('click', () => {
 });
 
 setAuthTab('login');
-showScreen('auth-screen');
+const storedPhone = localStorage.getItem('userPhone');
+const storedName = localStorage.getItem('userName') || 'Guest';
+const isLoggedIn = localStorage.getItem('loggedIn') === 'true';
+
+if (storedPhone && isLoggedIn) {
+  currentUser = { phone: storedPhone, name: storedName };
+  if (userName) {
+    userName.textContent = `Hello, ${storedName}`;
+  }
+  showScreen('dashboard-screen');
+  if (menuGrid) {
+    renderMenu();
+  }
+  if (refreshLocationBtn) {
+    initLocation();
+  }
+} else {
+  showScreen('auth-screen');
+}

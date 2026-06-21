@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Studio - Login</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <!-- NAVBAR WITH BACKGROUND IMAGE -->
+  <nav class="navbar">
+    <img src="images/food5.jpg" alt="Navbar Background" class="navbar-bg">
+    <div class="navbar-wrapper">
+      <div class="navbar-brand">
+        <img src="images/food5.jpg" alt="Food Studio Logo" class="navbar-logo">
+        <h2>🍽️ Food Studio</h2>
+      </div>
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- LOGIN CONTAINER -->
+  <div class="login-container">
+    <div class="login-card">
+      
+      <!-- PHONE SECTION -->
+      <div id="phoneSection" class="auth-section">
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-subtitle">Sign in with your phone number</p>
+
+        <form id="phoneForm">
+          <div class="input-group">
+            <label for="phone">Phone Number</label>
+            <div class="phone-wrapper">
+              <span class="country-code">+91</span>
+              <input 
+                id="phone" 
+                type="tel" 
+                placeholder="10-digit number" 
+                maxlength="10" 
+                pattern="[0-9]{10}"
+                required
+              >
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Send OTP</button>
+        </form>
+
+        <div id="phoneMessage" class="message" hidden></div>
+      </div>
+
+      <!-- OTP SECTION -->
+      <div id="otpSection" class="auth-section" hidden>
+        <h1 class="auth-title">Enter OTP</h1>
+        <p class="auth-subtitle" id="otpPhoneDisplay">Code sent to +91 XXXXXXXXXX</p>
+
+        <form id="otpForm">
+          <div class="input-group">
+            <label>One-Time Password</label>
+            <div class="otp-wrapper">
+              <input type="text" class="otp-box" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+              <input type="text" class="otp-box" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+              <input type="text" class="otp-box" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+              <input type="text" class="otp-box" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+              <input type="text" class="otp-box" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+              <input type="text" class="otp-box" maxlength="1" pattern="[0-9]" inputmode="numeric" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Verify OTP</button>
+        </form>
+
+        <div id="otpMessage" class="message" hidden></div>
+        <div class="auth-footer">
+          <a href="#" id="changePhone">Change phone</a> | 
+          <a href="#" id="resendOtp">Resend OTP</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const phoneForm = document.getElementById('phoneForm');
+    const phoneInput = document.getElementById('phone');
+    const phoneMessage = document.getElementById('phoneMessage');
+    const phoneSection = document.getElementById('phoneSection');
+    const otpSection = document.getElementById('otpSection');
+    const otpForm = document.getElementById('otpForm');
+    const otpBoxes = document.querySelectorAll('.otp-box');
+    const otpMessage = document.getElementById('otpMessage');
+    const otpPhoneDisplay = document.getElementById('otpPhoneDisplay');
+    const changePhone = document.getElementById('changePhone');
+    const resendOtp = document.getElementById('resendOtp');
+
+    let savedPhone = '';
+
+    if (localStorage.getItem('loggedIn') === 'true') {
+      window.location.href = 'index.html';
+    }
+
+    // PHONE SUBMISSION
+    phoneForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = phoneInput.value.trim();
+
+      if (phone.length !== 10) {
+        showMessage(phoneMessage, 'Please enter a valid 10-digit phone number', 'error');
+        return;
+      }
+
+      savedPhone = phone;
+      showMessage(phoneMessage, '✓ OTP sent successfully!', 'success');
+
+      setTimeout(() => {
+        phoneSection.hidden = true;
+        otpSection.hidden = false;
+        otpPhoneDisplay.textContent = `Code sent to +91 ${phone}`;
+        otpBoxes[0].focus();
+      }, 1500);
+    });
+
+    // OTP INPUT VALIDATION AND AUTO-FOCUS
+    otpBoxes.forEach((box, index) => {
+      // Only allow numeric input
+      box.addEventListener('keypress', (e) => {
+        if (!/[0-9]/.test(e.key)) {
+          e.preventDefault();
+        }
+      });
+
+      // Handle input and auto-focus
+      box.addEventListener('input', (e) => {
+        // Remove non-numeric characters
+        e.target.value = e.target.value.replace(/[^0-9]/g, '');
+
+        // Auto-focus to next box if this box has a value
+        if (e.target.value.length === 1 && index < otpBoxes.length - 1) {
+          otpBoxes[index + 1].focus();
+        }
+
+        // Check if all boxes are filled, auto-submit
+        const allFilled = Array.from(otpBoxes).every(b => b.value.length === 1);
+        if (allFilled) {
+          setTimeout(() => {
+            verifyOTP();
+          }, 300);
+        }
+      });
+
+      // Handle backspace
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace') {
+          if (e.target.value.length === 0 && index > 0) {
+            // Move to previous box on backspace if current is empty
+            otpBoxes[index - 1].focus();
+            otpBoxes[index - 1].value = '';
+          } else if (e.target.value.length > 0) {
+            // Clear current box
+            e.target.value = '';
+          }
+        }
+      });
+
+      // Paste handling
+      box.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pastedText = e.clipboardData.getData('text').replace(/[^0-9]/g, '');
+        
+        if (pastedText.length > 0) {
+          for (let i = 0; i < Math.min(pastedText.length, otpBoxes.length - index); i++) {
+            otpBoxes[index + i].value = pastedText[i];
+          }
+          // Check if all filled after paste
+          const allFilled = Array.from(otpBoxes).every(b => b.value.length === 1);
+          if (allFilled) {
+            setTimeout(() => {
+              verifyOTP();
+            }, 300);
+          }
+        }
+      });
+    });
+
+    // VERIFY OTP FUNCTION
+    function verifyOTP() {
+      const otp = Array.from(otpBoxes).map(box => box.value).join('');
+
+      // Validate all 6 digits are filled and numeric
+      if (otp.length !== 6 || !/^[0-9]{6}$/.test(otp)) {
+        showMessage(otpMessage, '❌ Please enter all 6 digits', 'error');
+        otpBoxes[0].focus();
+        return;
+      }
+
+      // Show success message
+      showMessage(otpMessage, '✓ Verification successful!', 'success');
+      
+      // Store login state for the main app
+      localStorage.setItem('userPhone', '+91' + savedPhone);
+      localStorage.setItem('userOTP', otp);
+      localStorage.setItem('loggedIn', 'true');
+      localStorage.setItem('userName', 'Food Studio Guest');
+      
+      // Redirect to dashboard
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1200);
+    }
+
+    // OTP FORM SUBMISSION
+    otpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      verifyOTP();
+    });
+
+    // CHANGE PHONE
+    changePhone.addEventListener('click', (e) => {
+      e.preventDefault();
+      otpSection.hidden = true;
+      phoneSection.hidden = false;
+      phoneInput.value = '';
+      phoneInput.focus();
+      phoneMessage.hidden = true;
+    });
+
+    // RESEND OTP
+    resendOtp.addEventListener('click', (e) => {
+      e.preventDefault();
+      otpBoxes.forEach(box => box.value = '');
+      showMessage(otpMessage, '✓ OTP resent to +91 ' + savedPhone, 'success');
+      otpBoxes[0].focus();
+    });
+
+    // SHOW MESSAGE
+    function showMessage(element, text, type) {
+      element.textContent = text;
+      element.className = `message ${type}`;
+      element.hidden = false;
+    }
+  </script>
+</body>
+</html>
