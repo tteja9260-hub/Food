@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">🍽️ Food Studio</div>
+      <div class="topbar-right">
+        <span id="userName" class="user-name"></span>
+        <button id="logoutBtn" class="button button-secondary" hidden>Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="auth-screen" class="screen active">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button id="showLoginBtn" class="tab active">Login</button>
+            <button id="showSignupBtn" class="tab">Sign Up</button>
+          </div>
+
+          <div id="loginView" class="auth-view active">
+            <div class="auth-header">
+              <h1>Login with phone</h1>
+              <p>Enter your phone number to receive a one-time login code.</p>
+            </div>
+            <form id="loginForm" class="form-grid">
+              <label>
+                Phone number
+                <input id="loginPhone" type="tel" placeholder="+91 9876543210" required />
+              </label>
+              <button class="button button-primary" type="submit">Send OTP</button>
+            </form>
+          </div>
+
+          <div id="signupView" class="auth-view">
+            <div class="auth-header">
+              <h1>Create account</h1>
+              <p>Sign up with your name and phone number. We'll send a one-time passcode.</p>
+            </div>
+            <form id="signupForm" class="form-grid">
+              <label>
+                Full name
+                <input id="signupName" type="text" placeholder="Jamie Chef" required />
+              </label>
+              <label>
+                Phone number
+                <input id="signupPhone" type="tel" placeholder="+91 9876543210" required />
+              </label>
+              <button class="button button-primary" type="submit">Sign up and send OTP</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="otp-screen" class="screen">
+        <div class="otp-card">
+          <div class="auth-header">
+            <h1>Verify OTP</h1>
+            <p id="otpIntro">A code was sent to your phone.</p>
+            <div id="otpDisplay" class="otp-display">Your OTP will appear here.</div>
+          </div>
+          <form id="otpForm" class="form-grid">
+            <label>
+              One-time code
+              <input id="otpCode" type="text" inputmode="numeric" pattern="\d{6}" placeholder="123456" required maxlength="6" />
+            </label>
+            <button class="button button-primary" type="submit">Verify OTP</button>
+            <button id="resendOtpBtn" class="button button-secondary" type="button">Resend code</button>
+          </form>
+          <p class="otp-help">Demo OTP appears in a toast for local testing.</p>
+        </div>
+      </section>
+
+      <section id="dashboard-screen" class="screen">
+        <div class="location-bar">
+          <span id="locationIcon">📍</span>
+          <span id="currentLocation">Getting location...</span>
+          <button id="refreshLocationBtn" class="button button-small">Refresh</button>
+        </div>
+
+        <div class="search-section">
+          <input id="searchInput" type="text" placeholder="Search for food or restaurants..." class="search-bar" />
+          <div class="filter-tabs">
+            <button class="tab-filter active" data-section="all">All</button>
+            <button class="tab-filter" data-section="restaurants">Nearby Restaurants</button>
+            <button class="tab-filter" data-section="menu">Menu</button>
+          </div>
+        </div>
+
+        <div id="allSection" class="content-section active">
+          <h2>Featured Restaurants Near You</h2>
+          <div id="restaurantList" class="restaurant-grid"></div>
+        </div>
+
+        <div id="restaurantsSection" class="content-section">
+          <h2>Nearby Restaurants</h2>
+          <div id="nearbyRestaurants" class="restaurant-grid"></div>
+        </div>
+
+        <div id="menuSection" class="content-section">
+          <div class="dashboard-hero">
+            <div>
+              <p class="eyebrow">Fresh food, fast delivery</p>
+              <h1>Order your next meal from Food Studio</h1>
+              <p>Choose from curated dishes, build your cart, and checkout instantly.</p>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="menu-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Today's menu</h2>
+                  <p>Tap any item to add it to your cart.</p>
+                </div>
+                <div class="menu-filters">
+                  <button class="filter-button active" data-category="all">All</button>
+                  <button class="filter-button" data-category="pizza">Pizza</button>
+                  <button class="filter-button" data-category="bowl">Bowls</button>
+                  <button class="filter-button" data-category="drink">Drinks</button>
+                </div>
+              </div>
+              <div id="menuGrid" class="menu-grid"></div>
+            </section>
+
+            <aside class="cart-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Your cart</h2>
+                  <p id="cartStatus">Start selecting your favorites.</p>
+                </div>
+              </div>
+              <div id="cartItems" class="cart-items"></div>
+              <div class="cart-summary">
+                <div class="summary-row">
+                  <span>Total</span>
+                  <span id="cartTotal">$0.00</span>
+                </div>
+                <button id="checkoutBtn" class="button button-primary" disabled>Checkout</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
