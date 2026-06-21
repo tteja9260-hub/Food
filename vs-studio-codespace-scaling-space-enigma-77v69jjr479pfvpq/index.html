@@ -8,13 +8,25 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">🍽️ Food Studio</div>
-      <div class="topbar-right">
-        <span id="userName" class="user-name"></span>
-        <button id="logoutBtn" class="button button-secondary" hidden>Logout</button>
+    <!-- NAVBAR WITH BACKGROUND IMAGE -->
+    <nav class="navbar">
+      <img src="images/food5.jpg" alt="Navbar Background" class="navbar-bg">
+      <div class="navbar-wrapper">
+        <div class="navbar-brand">
+          <img src="images/food5.jpg" alt="Food Studio Logo" class="navbar-logo">
+          <div>
+            <h2>🍽️ Food Studio</h2>
+            <span id="userName" class="user-name"></span>
+          </div>
+        </div>
+        <ul class="navbar-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#" id="logoutBtn">Logout</a></li>
+        </ul>
       </div>
-    </header>
+    </nav>
 
     <main>
       <section id="auth-screen" class="screen active">
@@ -27,12 +39,11 @@
           <div id="loginView" class="auth-view active">
             <div class="auth-header">
               <h1>Login with phone</h1>
-              <p>Enter your phone number to receive a one-time login code.</p>
             </div>
             <form id="loginForm" class="form-grid">
               <label>
                 Phone number
-                <input id="loginPhone" type="tel" placeholder="+91 9876543210" required />
+                <input id="loginPhone" type="tel" placeholder="+91" value="+91" required />
               </label>
               <button class="button button-primary" type="submit">Send OTP</button>
             </form>
@@ -40,17 +51,16 @@
 
           <div id="signupView" class="auth-view">
             <div class="auth-header">
-              <h1>Create account</h1>
-              <p>Sign up with your name and phone number. We'll send a one-time passcode.</p>
+                <h1>Create account</h1>
             </div>
             <form id="signupForm" class="form-grid">
               <label>
                 Full name
-                <input id="signupName" type="text" placeholder="Jamie Chef" required />
+                <input id="signupName" type="text" placeholder="" required />
               </label>
               <label>
                 Phone number
-                <input id="signupPhone" type="tel" placeholder="+91 9876543210" required />
+                <input id="signupPhone" type="tel" placeholder="+91" value="+91" required />
               </label>
               <button class="button button-primary" type="submit">Sign up and send OTP</button>
             </form>

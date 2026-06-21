@@ -17,7 +17,7 @@
 body {
   margin: 0;
   font-family: Inter, system-ui, sans-serif;
-  background: linear-gradient(180deg, #fffdfa 0%, #f7f3ee 100%);
+  background: url("images/food3.jpg") center/cover fixed no-repeat;
   color: var(--text);
 }
 
@@ -26,45 +26,101 @@ input {
   font: inherit;
 }
 
+/* ======================================
+   NAVBAR STYLES
+   ====================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 140px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.navbar-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.navbar::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+.navbar-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-logo {
+  width: 70px;
+  height: 70px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-brand h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.5px;
+}
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-links a {
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-links a:hover {
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
 .app-shell {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-top: 140px;
 }
-
-.topbar {
-  padding: 24px 32px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid rgba(255, 122, 24, 0.15);
-  background-image: url('./images/food2.jpg');
-  background-size: cover;
-  background-position: center;
-  color: white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.topbar.no-image {
-  background-image: none;
-  background: linear-gradient(135deg, #ff7a18 0%, #ff9a3d 50%, #ffb366 100%);
-}
-
-.brand {
-  font-weight: 800;
-  font-size: 1.5rem;
-  letter-spacing: -0.04em;
-  color: white;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.topbar-right {
-  display: flex;
-  gap: 14px;
-  align-items: center;
 }
 
 .user-name {
@@ -576,6 +632,34 @@ main {
 }
 
 @media (max-width: 1000px) {
+  .navbar {
+    height: 120px;
+  }
+
+  .navbar-wrapper {
+    padding: 0 24px;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .navbar-links {
+    gap: 24px;
+    font-size: 0.9rem;
+  }
+
+  .navbar-logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .navbar-brand h2 {
+    font-size: 1.4rem;
+  }
+
+  .app-shell {
+    padding-top: 120px;
+  }
+
   .dashboard-hero {
     grid-template-columns: 1fr;
   }
@@ -586,6 +670,34 @@ main {
 }
 
 @media (max-width: 640px) {
+  .navbar {
+    height: 110px;
+  }
+
+  .navbar-wrapper {
+    padding: 0 16px;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .navbar-links {
+    gap: 16px;
+    font-size: 0.8rem;
+  }
+
+  .navbar-logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .navbar-brand h2 {
+    font-size: 1.2rem;
+  }
+
+  .app-shell {
+    padding-top: 110px;
+  }
+
   .topbar,
   main {
     padding: 20px;
